@@ -28,7 +28,12 @@ export async function linkProvider(
 }
 
 export async function unlinkProvider(providerId: string): Promise<void> {
-  await authClient.unlinkAccount({ providerId });
+  // TODO: Use unlinkAccount() once the backend supports Better Auth 1.7.
+  await authClient.$fetch("/unlink-account", {
+    method: "POST",
+    body: { providerId },
+    throw: true,
+  });
 }
 
 export async function signOut(): Promise<void> {
